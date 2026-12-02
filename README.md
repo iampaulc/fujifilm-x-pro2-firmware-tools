@@ -1,21 +1,24 @@
-# fujifilm-x-pro2-firmware-tools
+# Fujifilm X-PRO2 — Full Firmware Reverse Engineering & Decompilation
 
-Reverse-engineering & Ghidra 12.2 decompilation artifacts for **Fujifilm X-PRO2** (`FWUP0008.DAT`, v5.17).
+Reverse engineering, unpacking, and **Ghidra 12.2 C decompilation (2 functions)** for the **Fujifilm X-PRO2** (Unknown, Type 4) — powered by **[open-camera-firmware](https://github.com/iampaulc/open-camera-firmware)** (`open-camera-firmware.mjs`).
 
-> Part of the **[open-camera-firmware](https://github.com/iampaulc/open-camera-firmware)** project.
-> **No proprietary firmware binaries are hosted in this repository.**
+> **No proprietary firmware binaries are hosted in this repository.** Bring your own official `.DAT` update file.
 
-## Firmware Summary
+## Highlights
 
-| Field | Value |
+- **Support Status**: **CFW-FULL (`XOR 0xFF` + Method-4 LZSS)**
+- **Firmware Tested**: `FWUP0008.DAT` (v5.17, 53.54 MB)
+- **SHA-256**: `6f9792e53a776ee116732a6df4425b0f5393ad2f53655f573924afe9c61dc54d`
+- **Ghidra 12.2 Decompilation**: **2 functions** exported across 2 executable code stream(s).
+
+---
+
+## Repository Structure
+
+| Path | Description |
 | :--- | :--- |
-| **Camera Model** | Fujifilm **X-PRO2** |
-| **Processor** | Unknown |
-| **Firmware File** | `FWUP0008.DAT` (v5.17, 53.54 MB) |
-| **Container Type** | Type 4 |
-| **Support Status** | **CFW-FULL (`XOR 0xFF` + Method-4 LZSS)** |
-| **SHA-256** | `6f9792e53a776ee116732a6df4425b0f5393ad2f53655f573924afe9c61dc54d` |
-| **Decompiled Functions** | **2** (Ghidra 12.2 Headless) |
+| `decompiled/` | Ghidra 12.2 C decompilation (2 compressed `.c.gz` stream(s)) |
+| `README.md` | Firmware summary, stream map, and quick usage |
 
 ## Executable Code Streams
 
@@ -23,10 +26,9 @@ Reverse-engineering & Ghidra 12.2 decompilation artifacts for **Fujifilm X-PRO2*
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
 | `stream_00_0x23025c.bin` | `0x23025c` | 32-bit | `0xa51000` | `0xba90a8` | 1 | `decompiled/stream_00_0x23025c.c.gz` |
 | `stream_01_0x41025c.bin` | `0x41025c` | 32-bit | `0x1263000` | `0x1269d58` | 1 | `decompiled/stream_01_0x41025c.c.gz` |
+---
 
-## Usage
-
-Inspect or unpack your own official `FWUP0008.DAT` with [open-camera-firmware](https://github.com/iampaulc/open-camera-firmware):
+## Quick Usage
 
 ```bash
 node open-camera-firmware.mjs info FWUP0008.DAT
